@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xyle SMD</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+
+  <!-- Link to CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+
+    <div class="logo">
+      <span class="my">My</span><span class="biz">Business</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    
+  </header>
+
+<section class="hero">
+<div class="hero-content">
+<h1>Grow Your Business With Us</h1>
+<p>We provide smart solutions to help your business thrive online and offline.</p>
+<a href="#" class="btn">Get Started</a>
+</div>
+</section>
+<!--Services Section-->
+<section class="services">
+<h2>Our Services</h2>
+<div class="service-card">
+<div class="card">
+<h3>Web Design</h3>
+<p>Modern and responsive websites tailored to your customers online.</p>
+</div>
+<div class="card">
+      <h3>Digital Marketing</h3>
+      <p>Boost your brand visibility and reach more customers online.</p>
+    </div>
+<div class="card">
+<h3>Business Consultation</h3>
+<p>Experts advice to help you grow and manage your business effectively.</p>
+</div>
+</div>
+</section>
+
+<!--contact-->   
+<section class="contact">
+<h2>Contact us</h2>
+<p>We'd love to hear from you! Fill out the form below and we'll get back to you soon.</p>
+
+<form id="contact-form" class="contact-form" action="https://formspree.io/f/xvgbzabj" method="POST">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea rows="5" placeholder="Your Message" required></textarea>
+<button type="submit" id="contact-submit">Send Message</button>
+</form>
+</section>
+
+<!-- About Us Section -->
+<section class="about">
+  <h2>About Us</h2>
+  <p>
+    We are a passionate team dedicated to helping businesses grow online.  
+    With years of experience in web design, marketing, and business consultation,  
+    we craft solutions that make your brand stand out.
+  </p>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+  <h2>What Our Clients Say</h2>
+  <div class="testimonial-cards">
+    <div class="testimonial">
+      <p>"This team transformed our online presence. Highly recommend!"</p>
+      <h4>- Sarah, Business Owner</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Professional, creative, and reliable. Great experience!"</p>
+      <h4>- Michael, Entrepreneur</h4>
+    </div>
+    <div class="testimonial">
+      <p>"They gave us the tools to grow and succeed online."</p>
+      <h4>- Aisha, Startup Founder</h4>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2025 MyBusiness. All rights reserved.</p>
+  <div class="socials">
+    <a href="https://www.instagram.com/xyle_smd?igsh=eDB5ZGZrZTU5ZGR1&utm_source=qr" target="_blank">Instagram</a> |
+    <a href="https://x.com/xylesmd?s=11" target="_blank">Twitter</a> |
+    <a href="https://www.tiktok.com/@xyle.smd?_t=ZS-8zGbSERoqHp&_r=1" target="_blank">Tiktok</a>
+  </div>
+</footer>
+
+<script>
+    <script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.querySelector('nav ul');
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+</script>
+ <button onclick="sayHello()">Click Me!</button>
+
+<script>
+  function sayHello() {
+    alert('Hello! Thanks for visiting our site.');
+  }
+</script>
+
+</script>
+<script>
+  const contactButton = document.getElementById('contact-submit');
+
+  contactButton.addEventListener('click', function(event) {
+    event.preventDefault(); // Prevents the form from actually submitting
+    alert('Thank you! Your message has been sent.');
+  });
+</script>
+<script>
+  const contactForm = document.getElementById('contact-form');
+  const modal = document.getElementById('thankyou-modal');
+  const closeBtn = document.querySelector('.modal .close');
+
+  contactForm.addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent page reload
+    const formData = new FormData(contactForm);
+
+    fetch(contactForm.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    }).then(response => {
+      if (response.ok) {
+        modal.style.display = 'block'; // Show thank-you modal
+        contactForm.reset(); // Clear the form
+      } else {
+        alert('Oops! There was a problem submitting your form.');
+      }
+    }).catch(error => {
+      alert('Oops! There was a problem submitting your form.');
+    });
+  });
+
+  closeBtn.addEventListener('click', function() {
+    modal.style.display = 'none';
+  });
+
+  window.addEventListener('click', function(event) {
+    if (event.target == modal) {
+      modal.style.display = 'none';
+    }
+  });
+</script>
+
+
+</body>
+</html>
